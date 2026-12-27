@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Sigma ATP Monitor v3.0.0 architecture</title>
+  <desc id="svg-desc">LLM agent cycles flow through the ATP meter into cloud and local source analytics, daily quota routing and zero-trace local storage.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06090F"/>
+      <stop offset="1" stop-color="#0B1424"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00E5FF"/>
+      <stop offset="1" stop-color="#10E896"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00E5FF"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#10E896"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9D7BFF"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" rx="22" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="598" rx="21" fill="none" stroke="#1E304D"/>
+
+  <!-- Header -->
+  <rect x="38" y="26" width="52" height="52" rx="14" fill="url(#accent)"/>
+  <text x="64" y="62" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#04101A">Σ</text>
+  <text x="106" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#E6F1FF">Sigma ATP Monitor <tspan fill="#00E5FF">v3.0.0</tspan></text>
+  <text x="106" y="74" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#8FA6C4">Local-first LLM metabolism · cloud/local source analytics · quota routing · infinite mode · 432 Hz</text>
+  <rect x="800" y="34" width="118" height="26" rx="13" fill="#08202C" stroke="#00E5FF" stroke-opacity="0.55"/>
+  <text x="859" y="51" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#00E5FF">19,861 B &lt; 20 KB</text>
+  <rect x="926" y="34" width="92" height="26" rx="13" fill="#072219" stroke="#10E896" stroke-opacity="0.55"/>
+  <text x="972" y="51" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#10E896">20/20 TESTS</text>
+  <rect x="1026" y="34" width="138" height="26" rx="13" fill="#15112C" stroke="#9D7BFF" stroke-opacity="0.55"/>
+  <text x="1095" y="51" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#B9A4FF">ZERO CDN · LOCAL-FIRST</text>
+
+  <!-- Panel 1: LLM Agent Cycles -->
+  <rect x="38" y="106" width="272" height="268" rx="16" fill="#0C1322" stroke="#1E304D"/>
+  <text x="54" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#8FA6C4">1 · LLM AGENT CYCLES</text>
+
+  <rect x="54" y="146" width="240" height="92" rx="12" fill="#0F1B2E" stroke="#00E5FF" stroke-opacity="0.38"/>
+  <rect x="54" y="146" width="4" height="92" rx="2" fill="#00E5FF"/>
+  <text x="70" y="171" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#00E5FF">REACTIVE · THYLAKOID</text>
+  <text x="70" y="191" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#C9DBF2">Sync, user-triggered inference</text>
+  <text x="70" y="211" font-family="Cascadia Code, Consolas, monospace" font-size="10" fill="#8FA6C4">phase=reactive · tag=reactive</text>
+
+  <rect x="54" y="252" width="240" height="92" rx="12" fill="#0F1B2E" stroke="#10E896" stroke-opacity="0.38"/>
+  <rect x="54" y="252" width="4" height="92" rx="2" fill="#10E896"/>
+  <text x="70" y="277" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#10E896">AUTONOMOUS · CALVIN CYCLE</text>
+  <text x="70" y="297" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#C9DBF2">Background indexing &amp; consolidation</text>
+  <text x="70" y="317" font-family="Cascadia Code, Consolas, monospace" font-size="10" fill="#8FA6C4">phase=autonomous · tag=calvin</text>
+
+  <text x="54" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8FA6C4">Any other tag is tracked as phase=other</text>
+
+  <!-- Panel 2: ATP Meter -->
+  <rect x="360" y="106" width="272" height="268" rx="16" fill="#0C1322" stroke="#1E304D"/>
+  <text x="376" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#8FA6C4">2 · ATP METER</text>
+  <rect x="376" y="146" width="240" height="58" rx="12" fill="#071828" stroke="#00E5FF" stroke-opacity="0.32"/>
+  <text x="496" y="171" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="17" font-weight="700" fill="#00E5FF">ATP = chars // 4</text>
+  <text x="496" y="191" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#8FA6C4">or any custom tokenizer callable</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#C9DBF2">
+    <text x="378" y="232">• tracks chars, ATP, tag, phase, source</text>
+    <text x="378" y="256">• never stores prompt or response text</text>
+    <text x="378" y="280">• atomic JSON · fsync · os.replace</text>
+    <text x="378" y="304">• path-confined slug · corrupt quarantine</text>
+    <text x="378" y="328">• thread lock · stdlib only · Python 3.8+</text>
+  </g>
+
+  <!-- Panel 3: Source and Quota Engine -->
+  <rect x="682" y="106" width="480" height="268" rx="16" fill="#0C1322" stroke="#1E304D"/>
+  <text x="698" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#8FA6C4">3 · SOURCE &amp; QUOTA ENGINE</text>
+
+  <rect x="698" y="146" width="212" height="64" rx="12" fill="#17130A" stroke="#FFB020" stroke-opacity="0.42"/>
+  <text x="712" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFB020">CLOUD · heterotrophy</text>
+  <text x="712" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#C9DBF2">consumes daily quota (today only)</text>
+  <text x="712" y="201" font-family="Cascadia Code, Consolas, monospace" font-size="9.5" fill="#8FA6C4">source=cloud | nube | api</text>
+
+  <rect x="924" y="146" width="222" height="64" rx="12" fill="#071C18" stroke="#10E896" stroke-opacity="0.42"/>
+  <text x="938" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#10E896">LOCAL · autotrophy</text>
+  <text x="938" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#C9DBF2">never consumes cloud quota</text>
+  <text x="938" y="201" font-family="Cascadia Code, Consolas, monospace" font-size="9.5" fill="#8FA6C4">source=local | riemann | bare-metal</text>
+
+  <rect x="698" y="224" width="212" height="24" rx="8" fill="#14112B" stroke="#9D7BFF" stroke-opacity="0.6"/>
+  <text x="710" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B9A4FF">∞ INFINITE · quota = 0</text>
+  <text x="926" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#B9A4FF">→ LOCAL · infinite autotrophy</text>
+
+  <rect x="698" y="256" width="212" height="24" rx="8" fill="#072017" stroke="#10E896" stroke-opacity="0.6"/>
+  <text x="710" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#10E896">● HEALTHY · under 60%</text>
+  <text x="926" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#10E896">→ CLOUD · gemini-4-hydrogen-medium</text>
+
+  <rect x="698" y="288" width="212" height="24" rx="8" fill="#22190A" stroke="#FFB020" stroke-opacity="0.6"/>
+  <text x="710" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFB020">● WARNING · 60% to 84.9%</text>
+  <text x="926" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#FFB020">→ LOCAL · sigma-v1.gguf (32 MB)</text>
+
+  <rect x="698" y="320" width="212" height="24" rx="8" fill="#241016" stroke="#FF4D6D" stroke-opacity="0.6"/>
+  <text x="710" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FF4D6D">● CRITICAL · 85% or more</text>
+  <text x="926" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#FF4D6D">→ LOCAL · heavy Qwen3.8-27B Q4_K</text>
+
+  <text x="698" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8FA6C4">Only source=cloud &amp; timestamp=today counts toward the daily quota.</text>
+
+  <!-- Arrows: top flow -->
+  <line x1="312" y1="200" x2="350" y2="222" stroke="#00E5FF" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <path d="M 312 298 C 332 298 332 256 350 252" fill="none" stroke="#10E896" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="634" y1="240" x2="672" y2="240" stroke="#00E5FF" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+  <!-- Arrows: down to storage and router -->
+  <path d="M 496 374 V 396 H 228 V 416" fill="none" stroke="#00E5FF" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <text x="330" y="391" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#8FA6C4">persist counts only</text>
+  <path d="M 922 374 V 396 H 620 V 416" fill="none" stroke="#9D7BFF" stroke-width="2" marker-end="url(#arrowViolet)"/>
+  <text x="758" y="391" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#8FA6C4">route + suggest_model()</text>
+
+  <!-- Bottom panel A: Storage -->
+  <rect x="38" y="424" width="374" height="136" rx="16" fill="#0C1322" stroke="#1E304D"/>
+  <text x="54" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#8FA6C4">4 · LOCAL STORAGE (ZERO-TRACE)</text>
+  <text x="54" y="473" font-family="Cascadia Code, Consolas, monospace" font-size="10.5" fill="#9FE8FF">&lt;log-dir&gt;/&lt;slug&gt;_metabolism.json</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#C9DBF2">
+    <text x="54" y="495">history[] + totals.by_tag / by_phase / by_source</text>
+    <text x="54" y="515">v1/v2 logs auto-migrate (source → unspecified)</text>
+    <text x="54" y="535">atomic write · path confinement · quarantine</text>
+  </g>
+
+  <!-- Bottom panel B: Router -->
+  <rect x="430" y="424" width="374" height="136" rx="16" fill="#0C1322" stroke="#1E304D"/>
+  <text x="446" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#8FA6C4">5 · MODEL ROUTER (suggest_model)</text>
+  <g font-family="Cascadia Code, Consolas, monospace" font-size="10.5">
+    <text x="446" y="473" fill="#10E896">CLOUD → gemini-4-hydrogen-medium</text>
+    <text x="446" y="494" fill="#00E5FF">LOCAL → sigma-v1.gguf · 32 MB RAM</text>
+    <text x="446" y="515" fill="#C9DBF2">HEAVY → Qwen3.8-27B-Uncensored-Q4_K.gguf</text>
+    <text x="446" y="535" font-size="9.5" fill="#8FA6C4">runner → scripts/sigma_gguf_riemann_runner.py</text>
+  </g>
+
+  <!-- Bottom panel C: Live snapshot -->
+  <rect x="822" y="424" width="340" height="136" rx="16" fill="#0A1626" stroke="#00E5FF" stroke-opacity="0.35"/>
+  <text x="838" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#00E5FF">LIVE VERIFIED SNAPSHOT · v3.0.0</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#C9DBF2">
+    <text x="838" y="473">60% WARNING → 600,000 / 1,000,000 ATP</text>
+    <text x="838" y="494">85% CRITICAL → 850,000 / 1,000,000 ATP</text>
+    <text x="838" y="515">local +400,000 ATP → quota unchanged</text>
+    <text x="838" y="536" fill="#10E896">GGUF: 31.92 MB · MAE 0.000529 · 1604.6 ms</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="38" y="583" font-family="Cascadia Code, Consolas, monospace" font-size="10" fill="#8FA6C4">SIGMA SOVEREIGN · 432 Hz · ZERO AMNESIA · MIT LICENSE</text>
+  <text x="1162" y="583" text-anchor="end" font-family="Cascadia Code, Consolas, monospace" font-size="10" fill="#8FA6C4">github.com/nunne9563-coder/Sigma-ATP-monitor</text>
+</svg>
