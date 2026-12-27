@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/header.png" alt="Sigma ATP Monitor Header" width="100%">
+  <img src="assets/header.jpg" alt="Sigma ATP Monitor v3.0.0 Infinite Mode banner" width="100%">
 
   # Sigma ATP Monitor
 
