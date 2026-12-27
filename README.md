@@ -600,4 +600,4 @@ For security disclosures, follow [`SECURITY.md`](SECURITY.md) instead of opening
 
 MIT License — see [`LICENSE`](LICENSE).
 
-Built with 🥗 by [nunne9563](https://github.com/nunne9563-coder). Part of the **SigmAI Initiative** · 432 Hz · Zero Amnesia.
+Built with 🥗 by [nunne9563](https://github.com/nunne9563-coder).
