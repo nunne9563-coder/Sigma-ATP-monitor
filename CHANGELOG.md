@@ -1,5 +1,27 @@
 # Changelog
 
+## [3.0.0] - 2026-12-26
+
+### Added
+- **Cloud/local source tracking**: `classify_source()`, per-cycle `source="cloud|local|unspecified"` (aliases `nube`/`api` -> cloud, `riemann`/`bare-metal` -> local), `by_source` totals and report keys `Cloud ATP`, `Local ATP`, `Unspecified ATP`.
+- **Optional daily cloud quota and routing**: `compute_quota()`, `get_quota_status()`, `daily_quota=` (default `0` = infinite mode), configurable thresholds (`warning_pct=60`, `critical_pct=85`). Only today's `cloud` cycles consume quota; `local` autotrophy never consumes cloud quota.
+- **Infinite mode** (quota 0): no ceiling, `Quota Status: INFINITE`, `Quota Remaining: None`, `Infinite Mode: True`, routes to local autotrophy.
+- **Model routing**: `suggest_model(prefer_fast=True)` returns `local` (`sigma-v1.gguf`, or `Qwen3.8-27B-Uncensored-Q4_K.gguf` when `prefer_fast=False`, 32 MB RAM Riemann runner) on WARNING/CRITICAL/INFINITE, or `cloud` (`gemini-4-hydrogen-medium`) when healthy.
+- **CLI**: `--quota`, `--warn-pct`, `--crit-pct`, `log --source cloud|local|unspecified`, and new `suggest [--prefer-heavy] [--json]` subcommand.
+- **Report fields**: `Daily Quota`, `Quota Used`, `Quota Remaining`, `Quota %`, `Quota Status`, `Recommendation`, `Infinite Mode`.
+- **Docs and demo**: `examples/infinite_routing_demo.py`, updated `README.md`, `TECH_SPECS.md`, `SECURITY.md`, `SKILL.md`.
+- **Tests**: 7 new tests (20 total) covering source classification, quota thresholds/routing, infinite mode, custom thresholds/validation, v2 log migration and CLI quota/source/suggest.
+
+### Changed
+- Storage schema v3: history entries record `source`; totals record `by_source` buckets (`cloud`, `local`, `unspecified`).
+- `format_report()` adds the Cloud/Local/Unspecified line and the Quota/Route/Infinite line.
+- `run_selftest()` now verifies source analytics, infinite mode and 60% / 85% quota transitions.
+- Script remains a single self-contained standard-library file under 20 KB (19,861 bytes).
+
+### Preserved
+- Full v1/v2 API compatibility (`SigmaATPMonitor`, `log_metabolism`, `log_reactive`, `log_autonomous`, `log_counts`, `get_atp_report`), root `sigma_atp.py` shim, default `chars/4` estimator, optional tokenizer, atomic writes, slug sanitization, path confinement, corrupt-log quarantine and lazy file creation.
+- v2 logs without `source` migrate transparently on read/save (cycles counted as `unspecified`).
+
 ## [2.0.0] - 2026-12-26
 
 ### Added

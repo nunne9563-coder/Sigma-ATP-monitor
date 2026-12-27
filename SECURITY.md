@@ -8,6 +8,7 @@ As a component of the **SigmAI Initiative**, the Sigma ATP Monitor prioritizes l
 
 | Version | Supported |
 | :--- | :--- |
+| 3.x | ✅ |
 | 2.x | ✅ |
 | 1.x | ❌ |
 
@@ -19,11 +20,12 @@ If you discover a security vulnerability within this repository, please **do not
 2. **Description**: Provide a clear description of the vulnerability, including steps to reproduce it.
 3. **Response**: We will acknowledge your report and coordinate a fix before any public disclosure.
 
-## Hardening Notes (v2.0.0)
+## Hardening Notes (v3.0.0)
 
 - **Local-Only**: No network calls, no telemetry, no third-party dependencies; designed to run offline or air-gapped.
-- **No text persistence**: logs store only timestamps, tags, phases, character counts and ATP estimates — never prompt or response text.
+- **No text persistence**: logs store only timestamps, tags, phases, sources, character counts and ATP estimates — never prompt or response text.
 - **Path safety**: `project_name` is sanitized to a safe slug and confined inside `log_dir`; path traversal attempts cannot escape.
+- **Input validation**: `daily_quota` must be a non-negative integer (booleans rejected); thresholds enforce `0 <= warning_pct < critical_pct <= 100`; unknown `phase` or `source` values raise `ValueError`.
 - **Atomic writes**: log updates use a temp file, `fsync` and `os.replace`.
 - **Corruption handling**: unreadable or invalid logs are quarantined to `*.corrupt-<timestamp>` with a `RuntimeWarning` instead of being silently overwritten.
 - **Minimal attack surface**: standard library only (`argparse`, `json`, `os`, `re`, `sys`, `tempfile`, `threading`, `warnings`, `datetime`).
