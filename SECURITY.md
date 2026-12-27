@@ -8,22 +8,25 @@ As a component of the **SigmAI Initiative**, the Sigma ATP Monitor prioritizes l
 
 | Version | Supported |
 | :--- | :--- |
-| 3.x | ✅ |
-| 2.x | ❌ |
+| 2.x | ✅ |
 | 1.x | ❌ |
 
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability within this repository, please **do not open a public issue.** Instead, follow the Sovereign Disclosure protocol:
 
-1.  **Contact**: Send a secure message or report via the [nunne9563 GitHub Profile](https://github.com/nunne9563).
-2.  **Description**: Provide a clear description of the vulnerability, including steps to reproduce it.
-3.  **Response**: We will acknowledge your report and coordinate a fix before any public disclosure.
+1. **Contact**: Send a report via the [nunne9563-coder GitHub Profile](https://github.com/nunne9563-coder) (or use GitHub private vulnerability reporting on this repository).
+2. **Description**: Provide a clear description of the vulnerability, including steps to reproduce it.
+3. **Response**: We will acknowledge your report and coordinate a fix before any public disclosure.
 
-## Hardening Recommendations
+## Hardening Notes (v2.0.0)
 
-- **Local-Only**: This monitor is designed to run without network access. For maximum security, use it in isolated environments.
-- **Dependency Audit**: We maintain minimal external dependencies to reduce the attack surface.
+- **Local-Only**: No network calls, no telemetry, no third-party dependencies; designed to run offline or air-gapped.
+- **No text persistence**: logs store only timestamps, tags, phases, character counts and ATP estimates — never prompt or response text.
+- **Path safety**: `project_name` is sanitized to a safe slug and confined inside `log_dir`; path traversal attempts cannot escape.
+- **Atomic writes**: log updates use a temp file, `fsync` and `os.replace`.
+- **Corruption handling**: unreadable or invalid logs are quarantined to `*.corrupt-<timestamp>` with a `RuntimeWarning` instead of being silently overwritten.
+- **Minimal attack surface**: standard library only (`argparse`, `json`, `os`, `re`, `sys`, `tempfile`, `threading`, `warnings`, `datetime`).
 
 ---
 *Maintained by nunne9563 / SigmAI Ecosystem.*
